@@ -1,0 +1,38 @@
+# 2026-12-24 09:00:20 +0000  ping -n 30 192.168.0.100  (before)
+
+Pinging 192.168.0.100 with 32 bytes of data:
+Reply from 192.168.0.100: bytes=32 time=149ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=156ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=155ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=152ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=148ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=145ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=144ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=145ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=141ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=152ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=151ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=148ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=151ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=148ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=147ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=145ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=141ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=142ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=140ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=150ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=148ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=142ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=141ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=140ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=144ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=145ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=142ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=143ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=141ms TTL=255
+Reply from 192.168.0.100: bytes=32 time=146ms TTL=255
+
+Ping statistics for 192.168.0.100:
+    Packets: Sent = 30, Received = 30, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 140ms, Maximum = 156ms, Average = 146ms

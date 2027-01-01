@@ -85,10 +85,19 @@ LWIP/Target/lwipopts.h                 lwIP configuration, including the TCP buf
 
 | Tag | Commit | What it is |
 |---|---|---|
-| `benchmark-config` | `9f0bfba` | Optimised build (`WOLF_CONF_MATH 4`, `WOLF_CONF_ARMASM 1`) with ML-KEM enabled (`WOLF_CONF_KYBER 1`). The wolfCrypt primitive benchmark is selected by setting `RUN_WOLFCRYPT_BENCH 1` in `Core/Src/main.c` (it is `0` at this tag). |
+| `benchmark-config` | `9f0bfba` | Library settings for the primitive benchmarks: optimised (`WOLF_CONF_MATH 4`, `WOLF_CONF_ARMASM 1`) with ML-KEM enabled (`WOLF_CONF_KYBER 1`). At this tag `RUN_WOLFCRYPT_BENCH` is `0`, so it builds the TLS server; set `RUN_WOLFCRYPT_BENCH` to `1` in `Core/Src/main.c` to run the wolfCrypt primitive benchmarks. |
 | `handshake-config` | `99f3a49` | TLS handshake measurement state, optimised: `WOLF_CONF_MATH 4`, `WOLF_CONF_ARMASM 1`, `WOLF_CONF_KYBER 0`. |
 | `handshake-config-unopt` | `c33c59e` | Unoptimised handshake baseline: `WOLF_CONF_MATH 6`, `WOLF_CONF_ARMASM 0`, `WOLF_CONF_KYBER 0`. |
 | `altsig-test` | `35891e0` | Isolated alternative-signature verification test (see below); removes the earlier `corrupt_altsig.py`. |
+
+---
+
+## Handshake logs
+
+The logs of the December 2026 handshake rerun (phase timing at all three levels, and
+handshakes over a lossy and a delayed link) are in
+[`data/handshake-rerun-2026-12/`](data/handshake-rerun-2026-12/). See the README in that
+folder for what each file contains. These are not the logs of the original latency run.
 
 ---
 

@@ -1,0 +1,21 @@
+diff --git a/Core/Src/main.c b/Core/Src/main.c
+index c178519..8469c8a 100644
+--- a/Core/Src/main.c
++++ b/Core/Src/main.c
+@@ -331,6 +331,16 @@ static void tls_conn_pump(tls_conn_t *c)
+                (unsigned long)t_sh,
+                (unsigned long)t_ce,
+                (unsigned long)t_fi);
++        /* rerun-2026-12: raw DWT CYCCNT values for the same handshake
++         * (output only; nothing above is changed):
++         *   CYC N  accept  ch  sh  cert  fin   (ch/sh are 0 if never set) */
++        printf("CYC %lu  %lu  %lu  %lu  %lu  %lu\r\n",
++               (unsigned long)hs_count,
++               (unsigned long)t0,
++               (unsigned long)(c->cyc_ch_set ? c->cyc_ch : 0u),
++               (unsigned long)(c->cyc_sh_set ? c->cyc_sh : 0u),
++               (unsigned long)c->cyc_cert,
++               (unsigned long)cyc_fin);
+         phase_sum_ch_us += t_ch;
+         phase_sum_sh_us += t_sh;
+         phase_sum_ce_us += t_ce;

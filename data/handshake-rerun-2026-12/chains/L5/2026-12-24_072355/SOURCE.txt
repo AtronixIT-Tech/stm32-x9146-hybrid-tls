@@ -1,0 +1,1 @@
+L5: committed Core/Inc/certs_pqc.h (git blob c91e837a.. at handshake-config) + root from tools/out_measured_backup/root_cert.pem (verified with openssl verify)

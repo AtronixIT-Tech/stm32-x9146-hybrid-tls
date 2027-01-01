@@ -1,0 +1,57 @@
+$ C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.win32_2.2.200.202503041107/tools/bin/STM32_Programmer_CLI.exe -c port=SWD -w D:/STM32CubeIDE/workspace_1.19.0/TLS_X9/results/rerun/firmware/opt_L3/2026-12-24_073200/TLS_X9.bin 0x08000000 -v -rst
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.20.0                  
+      -------------------------------------------------------------------
+
+ST-LINK SN  : 003200443133511037363734
+ST-LINK FW  : V3J16M7
+Board       : NUCLEO-H723ZG
+Voltage     : 3.27V
+SWD freq    : 8000 KHz
+Connect mode: Normal
+Reset mode  : Software reset
+Device ID   : 0x483
+Revision ID : Rev Z
+Device name : STM32H72x/STM32H73x
+Flash size  : 1 MBytes
+Device type : MCU
+Device CPU  : Cortex-M7
+BL Version  : 0x93
+
+
+
+Opening and parsing file: TLS_X9.bin
+
+
+Memory Programming ...
+  File          : TLS_X9.bin
+  Size          : 364.09 KB 
+  Address       : 0x08000000
+
+
+Erasing memory corresponding to segment 0:
+Erasing internal memory sectors [0 2]
+Download in Progress:
+±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±± 0%€€€€€€€€€€€€€€€€€ 34%€€€€€€€€€€€€€€€€€ 68%€€€€€€€€€€€€€€€€ 100%
+
+File download complete
+Time elapsed during download operation: 00:00:05.851
+
+
+
+Verifying...
+
+
+Read progress:
+±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±± 50%€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ 100%
+
+Time elapsed during verifying operation: 00:00:01.058
+
+
+Download verified successfully 
+
+
+
+MCU Reset
+
+Software reset is performed
