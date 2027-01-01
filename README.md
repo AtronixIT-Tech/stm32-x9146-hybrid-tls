@@ -1,7 +1,8 @@
 # STM32H723ZG X9.146 Hybrid Post-Quantum TLS
 
 Research implementation accompanying the paper:
-**"Post-Quantum Cryptography Performance on Embedded Hardware: Analysis of X9.146 Hybrid Certificates"**
+**"Quantum-Safe Authentication at the Edge: Hybrid ML-DSA and ECDSA Certificate Chains on a Resource-Constrained Microcontroller"**
+Rebecca Jones and Chamitha De Alwis
 
 ---
 
@@ -26,10 +27,21 @@ This firmware runs a TLS 1.3 server on an STM32H723ZG microcontroller (Arm Corte
 
 | Signature | Algorithm | Purpose |
 |---|---|---|
-| Primary | ML-DSA-87 (CRYSTALS-Dilithium) | Post-quantum security |
-| Alternative | ECDSA P-256 | Classical fallback (X9.146) |
+| Primary | ML-DSA (ML-DSA-44, ML-DSA-65 or ML-DSA-87) | Post-quantum signature |
+| Alternative | ECDSA P-256 | Classical signature, carried in the X9.146 alternative extensions |
 
-A client that understands post-quantum cryptography can verify both. A legacy client verifies only the ECDSA chain and connects normally. This is the **X9.146 hybrid certificate** approach — defined by the ANSI X9 standard — and it allows a smooth migration to post-quantum security without breaking existing clients.
+A client that supports ML-DSA and X9.146 verifies both signatures. A client that supports ML-DSA but not X9.146 verifies only the ML-DSA signatures. A client without ML-DSA support cannot verify the chain. This is the **X9.146 hybrid certificate** approach defined by the ANSI X9 standard.
+
+All three ML-DSA levels were tested: ML-DSA-44 (Level 2), ML-DSA-65 (Level 3) and ML-DSA-87 (Level 5). The chain committed in `Core/Inc/certs_pqc.h` is the Level 5 (ML-DSA-87) chain. The Level 2 and Level 3 chains are generated with the tool described below.
+
+---
+
+## Scope
+
+- The STM32 board is the TLS 1.3 server. The client is the wolfSSL 5.9.1 example client on a Windows PC (MSYS2), connected by a direct 100 Mbit Ethernet cable.
+- Key exchange is ECDHE P-256 (secp256r1). ML-KEM is disabled in the handshake firmware (`WOLF_CONF_KYBER 0`).
+- The TLS CKS (certificate key selection) extension is not enabled.
+- Side-channel and fault-injection resistance were not tested.
 
 ---
 
@@ -63,8 +75,37 @@ tools/gen_pq_chain_wolfssl.c           X9.146 cert chain generator              
 tools/build_wolfssl_gen.sh             Build script for cert generator           ← written by me
 Drivers/                               STM32 HAL + CMSIS (ST-generated)
 Middlewares/Third_Party/LwIP/          lwIP TCP/IP stack (ST-generated)
-Middlewares/Third_Party/wolfSSL/       wolfSSL 5.8.0 source (I-CUBE pack)
+Middlewares/Third_Party/wolfSSL_wolfSSL_wolfSSL/  wolfSSL 5.8.0 source (I-CUBE pack)
+LWIP/Target/lwipopts.h                 lwIP configuration, including the TCP buffer sizes below
 ```
+
+---
+
+## Tags
+
+| Tag | Commit | What it is |
+|---|---|---|
+| `benchmark-config` | `9f0bfba` | Optimised build (`WOLF_CONF_MATH 4`, `WOLF_CONF_ARMASM 1`) with ML-KEM enabled (`WOLF_CONF_KYBER 1`). The wolfCrypt primitive benchmark is selected by setting `RUN_WOLFCRYPT_BENCH 1` in `Core/Src/main.c` (it is `0` at this tag). |
+| `handshake-config` | `99f3a49` | TLS handshake measurement state, optimised: `WOLF_CONF_MATH 4`, `WOLF_CONF_ARMASM 1`, `WOLF_CONF_KYBER 0`. |
+| `handshake-config-unopt` | `c33c59e` | Unoptimised handshake baseline: `WOLF_CONF_MATH 6`, `WOLF_CONF_ARMASM 0`, `WOLF_CONF_KYBER 0`. |
+| `altsig-test` | `35891e0` | Isolated alternative-signature verification test (see below); removes the earlier `corrupt_altsig.py`. |
+
+---
+
+## Network buffers
+
+The TCP buffers are raised in `LWIP/Target/lwipopts.h` to carry the X9.146 server flight. lwIP's own defaults in `opt.h` are `TCP_MSS` 536, `TCP_WND` 4 × MSS, `TCP_SND_BUF` 2 × MSS and `MEM_SIZE` 1,600 bytes. The values used are:
+
+| Setting | Value |
+|---|---|
+| `TCP_MSS` | 1460 bytes |
+| `TCP_WND` | 17,520 bytes (12 × MSS) |
+| `TCP_SND_BUF` | 23,360 bytes (16 × MSS) |
+| `TCP_SND_QUEUELEN` | 64 |
+| `MEMP_NUM_TCP_SEG` | 64 |
+| `MEM_SIZE` (lwIP heap) | 24,000 bytes |
+
+Nagle's algorithm is disabled on each accepted connection (`tcp_nagle_disable` in `Core/Src/main.c`).
 
 ---
 
@@ -141,12 +182,15 @@ All results measured on STM32H723ZG. **Opt** = MATH=4 + ARMASM=1. **Unopt** = MA
 
 The X9.146 dual-algorithm certificate chain is generated on a PC using `tools/gen_pq_chain_wolfssl.c`. Requires wolfSSL built with dual-algorithm cert support — see `tools/build_wolfssl_gen.sh` for the exact configure flags.
 
+`PQ_LEVEL` must be on the same line as the command (or exported). On a line of its own it does not reach the script, which then builds Level 2.
+
 ```bash
-PQ_LEVEL=5  # 2=ML-DSA-44, 3=ML-DSA-65, 5=ML-DSA-87
-./tools/build_wolfssl_gen.sh
+# 2=ML-DSA-44, 3=ML-DSA-65, 5=ML-DSA-87 (default 2)
+PQ_LEVEL=5 ./tools/build_wolfssl_gen.sh
+cp tools/out/certs_pqc.h Core/Inc/certs_pqc.h
 ```
 
-This produces `Core/Inc/certs_pqc.h` which is embedded directly into the firmware.
+The generator writes its output to `tools/out/`: `certs_pqc.h` (embedded into the firmware) and `root_cert.pem` (the trust anchor for the client, `-A root_cert.pem`). Each run creates a new root, so keep `root_cert.pem` together with the `certs_pqc.h` it belongs to.
 
 ---
 
@@ -155,7 +199,7 @@ This produces `Core/Inc/certs_pqc.h` which is embedded directly into the firmwar
 1. Open STM32CubeIDE and select a workspace directory
 2. File → Import → General → Existing Projects into Workspace
 3. Browse to the cloned repository root and select it
-4. Build → Project → TLS_X9
+4. Select the TLS_X9 project, then Project → Build Project
 
 ---
 
@@ -165,25 +209,25 @@ To verify that wolfSSL checks the ECDSA alternative signature and does not silen
 
 ### How to run
 
-From the `tools/` directory in MSYS2 (requires wolfSSL built with `--enable-dual-alg-certs`):
+From the `tools/` directory in MSYS2 (requires wolfSSL built with `--enable-dual-alg-certs`). `run_bench.sh` reads the wolfSSL tree from `WOLFSSL` (default `$HOME/wolfssl`) and the trust anchor from `TOOLS/out/root_cert.pem`; `TOOLS` defaults to the author's path, so set it to your own `tools/` directory.
 
 ```bash
 # Corrupted run — alt sig invalid, primary valid
 CORRUPT_LEAF_ALTSIG=1 PQ_LEVEL=5 ./build_wolfssl_gen.sh
 cp out/certs_pqc.h ../Core/Inc/certs_pqc.h
 # Rebuild firmware in STM32CubeIDE (full clean build), flash, then:
-N=1 ./tools/run_bench.sh    # from repo root
+N=1 TOOLS="$PWD" ./run_bench.sh
 
 # Control run — both signatures valid
 PQ_LEVEL=5 ./build_wolfssl_gen.sh
 cp out/certs_pqc.h ../Core/Inc/certs_pqc.h
 # Rebuild, flash, then:
-N=1 ./tools/run_bench.sh
+N=1 TOOLS="$PWD" ./run_bench.sh
 ```
 
 After testing, restore the committed chain: `git checkout Core/Inc/certs_pqc.h`
 
-### Results (2026-10-23, wolfSSL 5.9.1, ML-DSA-87 + ECDSA-P256, STM32H723ZG at 550 MHz)
+### Results (2026-10-23, ML-DSA-87 + ECDSA-P256, client wolfSSL 5.9.1, server STM32H723ZG at 550 MHz with wolfSSL 5.8.0)
 
 **Corrupted run** (altSignatureValue bit-flipped before primary signature):
 - Client: `wolfSSL_connect error -155, ASN sig error, confirm failure`
@@ -193,6 +237,6 @@ After testing, restore the committed chain: `git checkout Core/Inc/certs_pqc.h`
 - Client: `SSL connect ok, sending GET...`
 - Server UART: `[tls] handshake OK`
 
-wolfSSL 5.9.1 built with `--enable-dual-alg-certs` **verifies the ECDSA alternative signature** during the TLS handshake.  A corrupted `altSignatureValue` causes a fatal alert (`ASN_SIG_CONFIRM_E`, error −155) on the client and error −313 on the server, which is the expected behaviour for an X9.146 dual-algorithm certificate chain.
+The client (wolfSSL 5.9.1 built with `--enable-dual-alg-certs`) **verifies the ECDSA alternative signature** during the TLS handshake.  A corrupted `altSignatureValue` causes a fatal alert (`ASN_SIG_CONFIRM_E`, error −155) on the client and error −313 on the server, which is the expected behaviour for an X9.146 dual-algorithm certificate chain.
 
 Full output is in [`tools/altsig_test_results.txt`](tools/altsig_test_results.txt).
