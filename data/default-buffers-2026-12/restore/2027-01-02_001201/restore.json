@@ -1,0 +1,20 @@
+{
+  "image": "rerun opt_L5 (results/rerun/firmware/opt_L5/2026-12-24_073257/TLS_X9.bin)",
+  "bin_sha256": "bf122a878939a804c96a05ac035ea643f5eb2cfdd346d6afe6c05fd052b3417a",
+  "started_at": "2027-01-02T00:12:01+00:00",
+  "route_to_board": "{\"InterfaceAlias\":\"Ethernet\",\"IPAddress\":\"192.168.0.50\"}",
+  "programmer_rc": 0,
+  "boot": "listening; ping ok after 1.79 s",
+  "board_chain_line": "Chain          : ML-DSA-87 level 5",
+  "client_rc": 0,
+  "client_status": "ok",
+  "verdict": "DELIVERED",
+  "kind": "",
+  "board_ok": "[tls] HANDSHAKE #1 OK  55.350 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256",
+  "board_ms": "55.351",
+  "board_err": "",
+  "board_stage": "finished",
+  "cyc": "CYC 1  1017351758  1017357422  1017921682  1044998519  1047794582",
+  "ticks_during": 1,
+  "finished_at": "2027-01-02T00:12:12+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "config": "S",
+  "level": 5,
+  "rx_cnt": 5,
+  "base": "rerun-2026-12",
+  "base_commit": "d3ac485d7848d18b5a5672a37616a53a8358dce5",
+  "built_at": "2027-01-01T05:09:49.793510+00:00",
+  "build_rc": 0,
+  "lwipopts_sha256": "81aaf8b1e3acd549e8f336d93444bd77f52a66f32f676b7ce4dcd329e9388d07",
+  "elf_sha256": "cd21443b77cfb29ace0816085a1c3369ef03d3758b26c852be9109f34eac4774",
+  "bin_sha256": "be6e983294163910184fb32db4015c0c787fc15d84bc42668bf8169296b98887",
+  "mem_size": 14336,
+  "d2_layout": {
+    "rx_pool": [
+      "0x30000100",
+      "0x30001fa3",
+      7843
+    ],
+    "heap": [
+      "0x30004000",
+      "0x30007800",
+      14336
+    ],
+    "overlap": false,
+    "heap_end_within_D2": true,
+    "map_lines": [
+      " .Rx_PoolSection",
+      "                0x30000100     0x1ea3 ./LWIP/Target/ethernetif.o",
+      "                0x30000100                memp_memory_RX_POOL_base"
+    ]
+  },
+  "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614"
+}

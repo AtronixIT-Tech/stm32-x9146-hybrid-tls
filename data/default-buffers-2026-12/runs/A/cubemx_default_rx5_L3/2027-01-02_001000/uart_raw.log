@@ -1,0 +1,132 @@
+
+=== BOOT OK (USART3 115200) ===
+--- TLS_X9 Build Config ---
+  WOLFSSL_ARMASM : YES
+  SP_ASM         : YES
+  DILITHIUM_SMALL: NO (large/fast path)
+  I-Cache        : ON
+  D-Cache        : ON
+  HS_BENCH_TARGET: 1000
+  PHASE_TIMING   : YES
+  Chain          : ML-DSA-65 level 3
+  SYSCLK         : 550 MHz
+---------------------------
+HAL_ETH_Init: OK
+LAN8742_Init: OK (0)
+LwIP initialised, IP = 192.168.0.100
+  [tls] TLS 1.3 server listening on :443 (ML-DSA-65 chain)
+tick #1  uptime 1 s  netif up=1 link=0 ip=192.168.0.100
+ETH link UP
+tick #2  uptime 2 s  netif up=1 link=1 ip=192.168.0.100
+  [tls] accept from 192.168.0.50:50770
+  [tls] HANDSHAKE #1 OK  47.536 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 1  47536  9  1035  45549  47536
+CYC 1  1131732732  1131738226  1132302442  1156784857  1157877711
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:50771
+  [tls] HANDSHAKE #2 OK  48.044 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 2  48044  9  1035  46874  48044
+CYC 2  1321147040  1321152148  1321716501  1346927909  1347571529
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:50772
+  [tls] HANDSHAKE #3 OK  40.928 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 3  40928  9  1033  39277  40928
+CYC 3  1512973200  1512978472  1513541793  1534575965  1535483881
+  [tls] app rx 28 bytes, echoing
+tick #3  uptime 3 s  netif up=1 link=1 ip=192.168.0.100
+  [tls] accept from 192.168.0.50:50773
+  [tls] HANDSHAKE #4 OK  44.382 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 4  44382  9  1034  42944  44382
+CYC 4  1698584664  1698589684  1699153443  1722204392  1722994771
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:50774
+  [tls] HANDSHAKE #5 OK  51.446 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 5  51446  9  1034  50027  51446
+CYC 5  1914641946  1914647026  1915210971  1942157244  1942937663
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:50775
+  [tls] HANDSHAKE #6 OK  42.453 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 6  42453  9  1033  41211  42453
+CYC 6  2105384100  2105389134  2105952261  2128050379  2128733653
+  [tls] app rx 28 bytes, echoing
+tick #4  uptime 4 s  netif up=1 link=1 ip=192.168.0.100
+  [tls] accept from 192.168.0.50:50776
+  [tls] HANDSHAKE #7 OK  55.603 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 7  55603  9  1034  54814  55603
+CYC 7  2292801678  2292806780  2293370587  2322949489  2323383631
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:59400
+  [tls] HANDSHAKE #8 OK  47.968 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 8  47968  9  1033  46665  47968
+CYC 8  2486265358  2486270408  2486833595  2511931302  2512648073
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:59590
+  [tls] HANDSHAKE #9 OK  51.842 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 9  51842  8  1033  49869  51842
+CYC 9  2679203088  2679208004  2679771701  2706631347  2707716657
+  [tls] app rx 28 bytes, echoing
+tick #5  uptime 5 s  netif up=1 link=1 ip=192.168.0.100
+  [tls] accept from 192.168.0.50:59591
+  [tls] HANDSHAKE #10 OK  41.983 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 10  41983  9  1034  40900  41983
+CYC 10  2870933978  2870939026  2871503001  2893428989  2894024641
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:59592
+  [tls] HANDSHAKE #11 OK  46.675 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 11  46675  9  1033  45399  46675
+CYC 11  3056816160  3056821154  3057384631  3081786075  3082487851
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:59593
+  [tls] HANDSHAKE #12 OK  48.635 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 12  48635  9  1034  47524  48635
+CYC 12  3246484090  3246489188  3247052800  3272622687  3273233677
+  [tls] app rx 28 bytes, echoing
+tick #6  uptime 6 s  netif up=1 link=1 ip=192.168.0.100
+  [tls] accept from 192.168.0.50:59594
+  [tls] HANDSHAKE #13 OK  51.315 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 13  51315  9  1033  50254  51315
+CYC 13  3436831182  3436836372  3437399679  3464470981  3465054437
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:59595
+  [tls] HANDSHAKE #14 OK  40.037 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 14  40037  9  1033  38441  40037
+CYC 14  3629800672  3629805666  3630369193  3650943375  3651821139
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:59596
+  [tls] HANDSHAKE #15 OK  50.393 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 15  50393  9  1033  49051  50393
+CYC 15  3786402592  3786407574  3786971116  3813380950  3814119105
+  [tls] app rx 28 bytes, echoing
+tick #7  uptime 7 s  netif up=1 link=1 ip=192.168.0.100
+  [tls] accept from 192.168.0.50:59597
+  [tls] HANDSHAKE #16 OK  48.721 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 16  48721  9  1035  47574  48721
+CYC 16  3978093628  3978098764  3978663053  4004259625  4004890355
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:59598
+  [tls] HANDSHAKE #17 OK  41.157 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 17  41157  9  1034  40119  41157
+CYC 17  4169066830  4169071938  4169635633  4191132562  4191703445
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:59599
+  [tls] HANDSHAKE #18 OK  43.140 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 18  43140  9  1034  42132  43140
+CYC 18  59476282  59481416  60045364  82649224  83203625
+  [tls] app rx 28 bytes, echoing
+tick #8  uptime 8 s  netif up=1 link=1 ip=192.168.0.100
+  [tls] accept from 192.168.0.50:57256
+  [tls] HANDSHAKE #19 OK  49.283 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 19  49283  9  1033  45719  49283
+CYC 19  274506056  274511186  275074511  299651644  301611869
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:57257
+  [tls] HANDSHAKE #20 OK  51.982 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 20  51982  9  1034  50708  51982
+CYC 20  465774450  465779538  466343663  493664368  494364851
+  [tls] app rx 28 bytes, echoing
+  [tls] accept from 192.168.0.50:61561
+tick #9  uptime 9 s  netif up=1 link=1 ip=192.168.0.100
+tick #10  uptime 10 s  netif up=1 link=1 ip=192.168.0.100
+tick #11  uptime 11 s  netif up=1 link=1 ip=192.168.0.100
+tick #12  uptime 12 s  netif up=1 link=1 ip=192.168.0.100
+tick #13  uptime 13 s  netif up=1 link=1 ip=192.168.0.100

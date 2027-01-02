@@ -1,0 +1,26 @@
+
+=== BOOT OK (USART3 115200) ===
+--- TLS_X9 Build Config ---
+  WOLFSSL_ARMASM : YES
+  SP_ASM         : YES
+  DILITHIUM_SMALL: NO (large/fast path)
+  I-Cache        : ON
+  D-Cache        : ON
+  HS_BENCH_TARGET: 1000
+  PHASE_TIMING   : YES
+  Chain          : ML-DSA-87 level 5
+  SYSCLK         : 550 MHz
+---------------------------
+HAL_ETH_Init: OK
+LAN8742_Init: OK (0)
+LwIP initialised, IP = 192.168.0.100
+  [tls] TLS 1.3 server listening on :443 (ML-DSA-87 chain)
+tick #1  uptime 1 s  netif up=1 link=0 ip=192.168.0.100
+ETH link UP
+  [tls] accept from 192.168.0.50:51140
+  [tls] HANDSHAKE #1 OK  55.350 ms  version=TLSv1.3  suite=TLS_AES_128_GCM_SHA256
+PHASE 1  55350  10  1036  50266  55350
+CYC 1  1017351758  1017357422  1017921682  1044998519  1047794582
+tick #2  uptime 2 s  netif up=1 link=1 ip=192.168.0.100
+  [tls] app rx 28 bytes, echoing
+tick #3  uptime 3 s  netif up=1 link=1 ip=192.168.0.100

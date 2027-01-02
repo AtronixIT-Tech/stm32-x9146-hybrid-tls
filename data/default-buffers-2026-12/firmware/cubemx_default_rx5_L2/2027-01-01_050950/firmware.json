@@ -1,0 +1,33 @@
+{
+  "config": "cubemx_default_rx5",
+  "level": 2,
+  "rx_cnt": 5,
+  "base": "rerun-2026-12",
+  "base_commit": "d3ac485d7848d18b5a5672a37616a53a8358dce5",
+  "built_at": "2027-01-01T05:10:24.649472+00:00",
+  "build_rc": 0,
+  "lwipopts_sha256": "619a2342cb966c0a294f7f656dca8ddee9d8a7b161624521672804012227b7d8",
+  "elf_sha256": "846d974db21260ca55445213f0aaccf39a256f417c09efbaa520d6e8aec427d5",
+  "bin_sha256": "855e9f961030efc70ac23964042af1b8ac343a224ce2bfec3ad5e34be7af5a64",
+  "mem_size": 1600,
+  "d2_layout": {
+    "rx_pool": [
+      "0x30000100",
+      "0x30001fa3",
+      7843
+    ],
+    "heap": [
+      "0x30004000",
+      "0x30004640",
+      1600
+    ],
+    "overlap": false,
+    "heap_end_within_D2": true,
+    "map_lines": [
+      " .Rx_PoolSection",
+      "                0x30000100     0x1ea3 ./LWIP/Target/ethernetif.o",
+      "                0x30000100                memp_memory_RX_POOL_base"
+    ]
+  },
+  "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614"
+}

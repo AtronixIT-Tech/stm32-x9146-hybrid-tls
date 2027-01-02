@@ -1,0 +1,2 @@
+root_level,rc,client_status,client_err,board_err,expected_failure_seen,t_start_epoch,t_end_epoch,pcap_srv_bytes
+5,1,client_error,"wolfSSL_connect error -152, ASN signature error, mismatched oid | wolfSSL error: wolfSSL_connect failed",[tls] handshake FAIL err=-313 (received alert fatal error),True,1798848596.375916,1798848596.433699,11207|11157

@@ -103,7 +103,7 @@ folder for what each file contains. These are not the logs of the original laten
 
 ## Network buffers
 
-The TCP buffers are raised in `LWIP/Target/lwipopts.h` to carry the X9.146 server flight. lwIP's own defaults in `opt.h` are `TCP_MSS` 536, `TCP_WND` 4 × MSS, `TCP_SND_BUF` 2 × MSS and `MEM_SIZE` 1,600 bytes. The values used are:
+The TCP buffers in `LWIP/Target/lwipopts.h` are set larger than lwIP's defaults. These enlarged values are the ones used for all measurements in the paper. lwIP's own defaults in `opt.h` are `TCP_MSS` 536, `TCP_WND` 4 × MSS, `TCP_SND_BUF` 2 × MSS and `MEM_SIZE` 1,600 bytes. The values used are:
 
 | Setting | Value |
 |---|---|
@@ -115,6 +115,8 @@ The TCP buffers are raised in `LWIP/Target/lwipopts.h` to carry the X9.146 serve
 | `MEM_SIZE` (lwIP heap) | 24,000 bytes |
 
 Nagle's algorithm is disabled on each accepted connection (`tcp_nagle_disable` in `Core/Src/main.c`).
+
+A later test delivered the Level 2, 3 and 5 server flights with the enlarged values, with lwIP's defaults (with 5 RX buffers), and with the TCP and heap values from ST's LwIP_TCP_Echo_Server example for this board. Each level was tested 20 times per configuration, and all handshakes completed. The logs and report are in [`data/default-buffers-2026-12/`](data/default-buffers-2026-12/).
 
 ---
 

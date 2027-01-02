@@ -1,0 +1,31 @@
+{
+  "run": "S",
+  "config": "S",
+  "level": 3,
+  "attempts": 20,
+  "delivered": 20,
+  "failed": 0,
+  "failed_by_kind": {},
+  "resets": 0,
+  "board_ms_median": 39.6825,
+  "board_ms_slowest": 51.149,
+  "wall_ms_median": 277.0815,
+  "wall_ms_slowest": 294.981,
+  "pcap_srv_bytes_delivered": [
+    "15155|15155",
+    "15155|15155|15105",
+    "15155|15155|15155"
+  ],
+  "board_chain_level": 3,
+  "negative_check": {
+    "root_level": 2,
+    "rc": 1,
+    "client_status": "client_error",
+    "client_err": "wolfSSL_connect error -152, ASN signature error, mismatched oid | wolfSSL error: wolfSSL_connect failed",
+    "board_err": "[tls] handshake FAIL err=-313 (received alert fatal error)",
+    "expected_failure_seen": true,
+    "t_start_epoch": "1798848546.213898",
+    "t_end_epoch": "1798848546.268807",
+    "pcap_srv_bytes": "15155|15105"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "run": "A",
+  "config": "cubemx_default_rx5",
+  "level": 3,
+  "attempts": 20,
+  "delivered": 20,
+  "failed": 0,
+  "failed_by_kind": {},
+  "resets": 0,
+  "board_ms_median": 48.007000000000005,
+  "board_ms_slowest": 55.604,
+  "wall_ms_median": 91.2705,
+  "wall_ms_slowest": 101.202,
+  "pcap_srv_bytes_delivered": [
+    "15155|15155",
+    "15155|15155|13936",
+    "15155|15155|15155"
+  ],
+  "board_chain_level": 3,
+  "negative_check": {
+    "root_level": 2,
+    "rc": 1,
+    "client_status": "client_error",
+    "client_err": "wolfSSL_connect error -152, ASN signature error, mismatched oid | wolfSSL error: wolfSSL_connect failed",
+    "board_err": "",
+    "expected_failure_seen": true,
+    "t_start_epoch": "1798848618.544176",
+    "t_end_epoch": "1798848618.608846",
+    "pcap_srv_bytes": "15155|13936"
+  }
+}

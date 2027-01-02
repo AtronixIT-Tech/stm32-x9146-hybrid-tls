@@ -1,0 +1,92 @@
+{
+  "run": "S",
+  "config": "S",
+  "level": 2,
+  "n_planned": 20,
+  "note": "",
+  "started_at": "2027-01-02T00:08:21+00:00",
+  "git_commit": "d3ac485d7848d18b5a5672a37616a53a8358dce5",
+  "firmware_dir": "results/default_buffers_01/firmware/S_L2/2027-01-01_050805",
+  "firmware": {
+    "config": "S",
+    "level": 2,
+    "rx_cnt": 5,
+    "base": "rerun-2026-12",
+    "base_commit": "d3ac485d7848d18b5a5672a37616a53a8358dce5",
+    "built_at": "2027-01-01T05:08:40.455373+00:00",
+    "build_rc": 0,
+    "lwipopts_sha256": "81aaf8b1e3acd549e8f336d93444bd77f52a66f32f676b7ce4dcd329e9388d07",
+    "elf_sha256": "e63c609ab548c939ff0ab53c2cecf535c2ec96d6164b3e69158e08e1cb63e597",
+    "bin_sha256": "be6da8038eb671c8c92e53406ee30141284465af47b8b3603efcfbdb10dcf92c",
+    "mem_size": 14336,
+    "d2_layout": {
+      "rx_pool": [
+        "0x30000100",
+        "0x30001fa3",
+        7843
+      ],
+      "heap": [
+        "0x30004000",
+        "0x30007800",
+        14336
+      ],
+      "overlap": false,
+      "heap_end_within_D2": true,
+      "map_lines": [
+        " .Rx_PoolSection",
+        "                0x30000100     0x1ea3 ./LWIP/Target/ethernetif.o",
+        "                0x30000100                memp_memory_RX_POOL_base"
+      ]
+    },
+    "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614"
+  },
+  "lwipopts_sha256": "81aaf8b1e3acd549e8f336d93444bd77f52a66f32f676b7ce4dcd329e9388d07",
+  "root": "results/default_buffers_01/chains/L2/out/root_cert.pem",
+  "root_sha256": "c182a49bac150a36668bc27ed7ecb917e3e592b3d221369d111806c2af4fa837",
+  "neg_root": "results/default_buffers_01/chains/L5/out/root_cert.pem",
+  "client": {
+    "exe": "<home>/wolfssl/examples/client/client.exe",
+    "exe_sha256": "b93c47a9eb4632c9b7a1dcbaeffd9db8f777597f51603616ff94b0864a4ced08",
+    "args": [
+      "-h",
+      "192.168.0.100",
+      "-p",
+      "443",
+      "-v",
+      "4",
+      "-A",
+      "<root>",
+      "-g"
+    ],
+    "limit_s": 30
+  },
+  "route_to_board": "{\"InterfaceAlias\":\"Ethernet\",\"IPAddress\":\"192.168.0.50\"}",
+  "boot_banner": [
+    "tick #27  uptime 27 s  netif up=1 link=1 ip=192.168.0.100",
+    "",
+    "=== BOOT OK (USART3 115200) ===",
+    "--- TLS_X9 Build Config ---",
+    "  WOLFSSL_ARMASM : YES",
+    "  SP_ASM         : YES",
+    "  DILITHIUM_SMALL: NO (large/fast path)",
+    "  I-Cache        : ON",
+    "  D-Cache        : ON",
+    "  HS_BENCH_TARGET: 1000",
+    "  PHASE_TIMING   : YES",
+    "  Chain          : ML-DSA-44 level 2",
+    "  SYSCLK         : 550 MHz",
+    "---------------------------",
+    "HAL_ETH_Init: OK",
+    "LAN8742_Init: OK (0)",
+    "LwIP initialised, IP = 192.168.0.100",
+    "  [tls] TLS 1.3 server listening on :443 (ML-DSA-44 chain)",
+    "tick #1  uptime 1 s  netif up=1 link=0 ip=192.168.0.100",
+    "ETH link UP",
+    "tick #2  uptime 2 s  netif up=1 link=1 ip=192.168.0.100"
+  ],
+  "board_chain_line": "Chain          : ML-DSA-44 level 2",
+  "board_chain_level": 2,
+  "board_clock_line": "SYSCLK         : 550 MHz",
+  "board_cache_line": "I-Cache        : ON",
+  "finished_at": "2027-01-02T00:08:44+00:00"
+}

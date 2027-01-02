@@ -1,0 +1,28 @@
+{
+  "config": "cubemx_default",
+  "level": 2,
+  "rx_cnt": 12,
+  "base": "rerun-2026-12",
+  "base_commit": "d3ac485d7848d18b5a5672a37616a53a8358dce5",
+  "built_at": "2027-01-01T04:55:22.884378+00:00",
+  "build_rc": 0,
+  "lwipopts_sha256": "619a2342cb966c0a294f7f656dca8ddee9d8a7b161624521672804012227b7d8",
+  "elf_sha256": "bfdf53563c8f6a124dfaf0e188343a8101afa548b340ac54e2b96ca6be3b955b",
+  "bin_sha256": "ea3d226250bf77bd71289779be002e4832a78eec492768d2aa449e37edaf544b",
+  "mem_size": 1600,
+  "d2_layout": {
+    "rx_pool": [
+      "0x30000100",
+      "0x30004a83",
+      18819
+    ],
+    "heap": [
+      "0x30004000",
+      "0x30004640",
+      1600
+    ],
+    "overlap": true,
+    "heap_end_within_D2": true
+  },
+  "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614"
+}
